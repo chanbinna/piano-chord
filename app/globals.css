@@ -1,0 +1,71 @@
+
+/* VOICE: 반주자 옆에 펴 둔 코드북처럼 차분하고 실용적
+   IDEA: 키를 고르면 그 키의 코드가 한 장에, 코드를 고르면 건반 위에 손 모양이
+   PICTURE: 큰 건반 — 루트는 주홍 점, 구성음은 짙은 초록 점
+   COLOUR and TYPE: 종이색 바탕, 짙은 초록 띠, 주홍 포인트 / IBM Plex Sans KR
+   LAYOUT: 초록 띠(제목·탭) → 검색·키 → 키의 코드 → 선택 코드+건반 → 보이싱 카드 */
+:root{color-scheme:light dark;--bg:light-dark(#f2f0eb,#121412);--card:light-dark(#fff,#1b1e1c);--ink:light-dark(#1b1c1a,#ecebe6);--mut:light-dark(#74716a,#a09d95);--line:light-dark(#e2dfd7,#2d312e);--green:light-dark(#1f3b34,#3f7d6a);--band:light-dark(#1f3b34,#15241f);--root:light-dark(#d1492a,#ff6f4b);--bassc:light-dark(#5468a3,#8ea2dc);--wk:light-dark(#fff,#e6e4de);--wkhl:light-dark(#e3eee8,#cfe0d7);--bk:light-dark(#1d1f1d,#0b0c0b);--soft:light-dark(#ebe8e1,#262a27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--band);color:#fff;padding:28px 0 0}
+header h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+header p{margin:8px 0 18px;color:#cfe0d7;max-width:60ch}
+.tabs{display:flex;gap:4px}
+.tabs button{border:0;background:none;color:#cfe0d7;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+h3{font-size:14px;font-weight:500;color:var(--mut);margin:14px 0 8px}h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;min-width:58px;padding:5px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.chip small{font-size:11px;color:var(--mut)}.chip b{font-size:16px;font-weight:700;white-space:nowrap}
+.chip:hover{border-color:var(--green)}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.chip[aria-pressed=true] small{color:#cfe3da}
+.chip.sm{min-height:40px;min-width:0}.chip.sm b{font-size:15px;font-weight:500}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 12px;min-height:38px;border-radius:8px;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0002}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+input[type=search]{width:100%;height:52px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:18px;padding:0 16px}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hint button{border:0;background:var(--soft);border-radius:8px;padding:4px 10px;min-height:32px;cursor:pointer;font-size:14px}
+.err{color:var(--root)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.keys .chip{min-width:48px;min-height:44px}
+.chead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.cname{font-size:clamp(40px,7vw,52px);line-height:1.05;font-weight:700}
+.cmeta{color:var(--mut);font-size:15px}
+.tones{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tn{display:inline-flex;gap:6px;align-items:baseline;padding:4px 10px;border-radius:8px;background:var(--soft);font-weight:500}
+.tn small{font-size:12px;color:var(--mut)}.tn.r{background:var(--root);color:#fff}.tn.r small{color:#ffe1d8}.tn.bs{outline:2px solid var(--bassc)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:500}
+.btn.pri{background:var(--root);border-color:var(--root);color:#fff}
+.btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.kbwrap{overflow-x:auto;margin-top:16px;border-radius:10px}
+.kbwrap svg{display:block;width:100%;min-width:680px;height:auto}
+.vlabel{font-size:14px;color:var(--mut);margin-top:8px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vc{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
+.vc:hover{border-color:var(--green)}.vc[aria-pressed=true]{border-color:var(--root);box-shadow:inset 0 0 0 1px var(--root)}
+.vt{font-weight:700}.vd,.vn{font-size:13px;color:var(--mut)}.vc svg{width:100%;height:auto;display:block}
+svg .w{fill:var(--wk);stroke:#8886;stroke-width:1}svg .w.on{fill:var(--wkhl)}
+svg .b{fill:var(--bk)}svg .b.on{fill:#6f9c8c}
+svg .mr{fill:var(--root)}svg .mt{fill:var(--green)}svg .mb{fill:var(--bassc)}
+svg text{fill:#fff;text-anchor:middle;font-weight:700;font-family:inherit}svg text.cl{fill:#999;font-weight:400}
+svg [data-m]{cursor:pointer}
+.mk{animation:pop .22s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mk{animation:none}}
+.dname{font-size:clamp(48px,9vw,72px);font-weight:700;line-height:1.05}
+.note{font-size:13px;color:var(--mut);margin:20px 0 40px}
+:focus-visible{outline:3px solid var(--root);outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:600px){.top{grid-template-columns:1fr}.card{padding:16px}}
+
+.title{font-size:17px!important;color:var(--ink)!important;font-weight:700!important}
+.kbwrap.fit svg{min-width:0}
+.keys .cmeta{margin-right:4px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
