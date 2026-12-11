@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import ChordFinder from "@/components/ChordFinder";
 import MidiDetector from "@/components/MidiDetector";
@@ -43,6 +44,9 @@ export default function Home() {
         <p className="note">
           피아노 소리: Salamander Grand Piano (Alexander Holm, CC BY 3.0). MIDI 연결은 Chrome·Edge에서 되고, Safari는 지원하지 않아요.
         </p>
+        <div className="foot">
+          <Link href="/requests" className="btn sm">이수빈 기능요청</Link>
+        </div>
       </main>
     </>
   );
